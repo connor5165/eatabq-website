@@ -96,3 +96,6 @@ categories, the live count (pulled live: 844 restaurants), and the scroll reveal
 - If Connor wants "New Mexican" to also get its own dedicated marketing callout beyond the
   wheel/chips (it's arguably the single most on-brand category this app has), that's a real,
   bigger idea floated but not built this session — see the conversation this session came from.
+
+## Instagram tracking page (2026-12-08)
+`ig/index.html` (eatabq.app/ig/) redirects phones to their app store, tagged as Instagram (Play referrer + Apple campaign `instagram-bio`). It is the Instagram bio link target; keep both tags. `p/` (Instagram post captions) and `fb/` (Facebook posts) are the same page with their own tags; the Hermes post generator writes those addresses.

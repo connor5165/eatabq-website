@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get Eat ABQ</title>
+<script>
+  // Instagram post link: sends phones straight to their store, tagged as Instagram post traffic.
+  var PLAY = "https://play.google.com/store/apps/details?id=com.connorosterberg.eatabq&referrer=utm_source%3Dinstagram%26utm_medium%3Dpost";
+  var APPLE = "https://apps.apple.com/app/apple-store/id6792827854?pt=129176826&ct=instagram-post&mt=8";
+  var ua = navigator.userAgent;
+  if (/android/i.test(ua)) location.replace(PLAY);
+  else if (/iPhone|iPad|iPod/.test(ua)) location.replace(APPLE);
+</script>
+<style>
+  body { font-family: system-ui, sans-serif; text-align: center; padding: 48px 16px; }
+  a { display: inline-block; margin: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+  <h1>Get Eat ABQ</h1>
+  <p>Spin the wheel, find where to eat in Albuquerque.</p>
+  <a href="https://apps.apple.com/app/apple-store/id6792827854?pt=129176826&amp;ct=instagram-post&amp;mt=8"><img src="/assets/app-store-badge.svg" alt="Download on the App Store" height="48"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.connorosterberg.eatabq&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dpost"><img src="/assets/google-play-badge.png" alt="Get it on Google Play" height="71"></a>
+</body>
+</html>

@@ -99,3 +99,7 @@ categories, the live count (pulled live: 844 restaurants), and the scroll reveal
 
 ## Instagram tracking page (2026-12-08)
 `ig/index.html` (eatabq.app/ig/) redirects phones to their app store, tagged as Instagram (Play referrer + Apple campaign `instagram-bio`). It is the Instagram bio link target; keep both tags. `p/` (Instagram post captions) and `fb/` (Facebook posts) are the same page with their own tags; the Hermes post generator writes those addresses.
+
+## Pending: Southwest Warm restyle (branch `southwest-warm`, local only, 2026-12-14)
+The full site restyle matching the app's redesign is committed on the local branch `southwest-warm` (`37483be`), NOT merged or pushed. Connor's call: merge to `main` and push only when the app redesign goes live in January 2027. That branch's CLAUDE.md has the details (layout, Zia geometry, new Fold screenshots, Android intent store links).
+Also from 2026-12-14: the live site went blank because Pages served 0-byte files (ETag ending `-0`) after the 12-13 deploy; an empty commit + push fixed it (`791457d`). If it happens again, push an empty commit.

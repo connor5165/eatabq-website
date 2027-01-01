@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Eat ABQ</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -32,7 +33,7 @@
     }
     .header-logo { font-size: 1.75rem; }
     .header-name { font-size: 1.25rem; font-weight: 700; }
-    .header-sub { font-size: 0.78rem; opacity: 0.85; }
+    .header-sub { font-size: 0.78rem; }
     header a { color: #fff; text-decoration: none; }
     header a:hover { text-decoration: underline; }
 
@@ -68,7 +69,7 @@
     a { color: var(--primary); }
     footer {
       background: var(--text);
-      color: rgba(255,255,255,0.6);
+      color: rgba(255,255,255,0.8);
       text-align: center;
       padding: 1.5rem;
       font-size: 0.85rem;
@@ -88,7 +89,7 @@
 
   <main>
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective date: January 1, 2027 · Applies to the Eat ABQ app for Android and iPhone</p>
+    <p class="effective">Effective date: January 1, 2027 · Applies to the Eat ABQ app for Android and iPhone, and the website eatabq.app</p>
 
     <p>Osterberg Apps LLC ("we," "us," or "our") built the Eat ABQ app as a free app. This page explains what information we collect, how we use it, and your choices.</p>
 
@@ -113,6 +114,15 @@
 
     <p><strong>Advertising</strong></p>
     <p>Eat ABQ may display banner ads served by <strong>Google AdMob</strong> (currently paused — no ads are being shown). AdMob may use device identifiers and general location (country/region) to serve contextually relevant ads. Where required (for example, users in the EEA, UK, and Switzerland), the app shows Google's consent form before any ad is requested, and lets you review or change that choice any time via <strong>Settings → About → Ad Privacy Options</strong>. Everywhere else, you can still opt out of personalized ads via your Android device settings under <em>Privacy → Ads</em>. See Google's privacy policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
+
+    <p><strong>This website (eatabq.app)</strong></p>
+    <p>The website sets no cookies and has no analytics or ads.</p>
+    <ul>
+      <li><strong>Saved look</strong> — if you pick a theme, your browser remembers it on your device. It is never sent to us.</li>
+      <li><strong>Hosting</strong> — the site is hosted by GitHub, which may log visitors' IP addresses for security.</li>
+      <li><strong>Restaurant count</strong> — the home page loads the current number of restaurants from our Google Firestore database, so Google receives your IP address as part of that request.</li>
+      <li><strong>Download links from our social posts</strong> — these tell the app store which post or page the visit came from (for example, Instagram). They don't identify you.</li>
+    </ul>
 
     <h2>2. Location Data</h2>
     <p>If you grant location permission, the app uses your device's location only to calculate approximate distances to restaurants. Location data is processed entirely on-device and is never sent to our servers.</p>
@@ -149,7 +159,7 @@
 
   <footer>
     <a href="/">Eat ABQ</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a><br />
-    <span style="opacity:0.5">© 2026 Osterberg Apps LLC</span>
+    <span>© 2026 Osterberg Apps LLC</span>
   </footer>
 
 </body>

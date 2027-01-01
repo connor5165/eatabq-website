@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Eat ABQ</title>
@@ -43,18 +44,6 @@
   </div>
   <p><a href="/">eatabq.app</a></p>
 </main>
-<script>
-  (function () {
-    var isShare = /^\/r\/[A-Za-z0-9_-]{10,200}\/?$/.test(location.pathname);
-    document.getElementById(isShare ? 'share' : 'notfound').classList.remove('hidden');
-    if (!isShare) return;
-    var name = new URLSearchParams(location.search).get('n');
-    if (name) {
-      // textContent, never innerHTML - the name comes from the URL.
-      document.getElementById('shareTitle').textContent = name.slice(0, 120) + ' is waiting for you';
-      document.title = name.slice(0, 120) + ' on Eat ABQ';
-    }
-  })();
-</script>
+<script src="/assets/404.js"></script>
 </body>
 </html>

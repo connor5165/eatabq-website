@@ -1,6 +1,6 @@
 # Eat ABQ Website
 
-Marketing landing page for [Eat ABQ](https://github.com/connor5165/Eat-ABQ), an Android app that helps you decide where to eat in Albuquerque, NM by spinning a food-category wheel.
+Marketing landing page for [Eat ABQ](https://github.com/connor5165/Eat-ABQ), an Android and iPhone app that helps you decide where to eat in Albuquerque, NM by spinning a food-category wheel.
 
 Live at [eatabq.app](https://eatabq.app), served via GitHub Pages (see `CNAME`).
 

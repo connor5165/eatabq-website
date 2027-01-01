@@ -17,7 +17,7 @@ Plain HTML/CSS/vanilla JS — everything lives in `index.html` (inline `<style>`
 build tooling, no framework, no dependencies to install). `privacy.html`/`terms.html` are
 separate static pages. `assets/` holds screenshots, the Zia artwork, and the store badges.
 
-## Current status (as of 2026-09-16)
+## Current status (2026-09-16 notes; see the 2026-12-14 summary for the restyle)
 - Hero, wheel, category chips, "How it works", Featured tab preview, screenshots, FAQ, and
   footer are all in place and current.
 - The site's **13-category wheel/chip list is generated from one JS array (`CATEGORIES`)**
@@ -68,34 +68,18 @@ separate static pages. `assets/` holds screenshots, the Zia artwork, and the sto
   badge art (`google-play-badge.png`, `app-store-badge.svg` — see PRODUCT.md for the padding/
   sizing gotchas if these are ever resized).
 
-## Last session summary (2026-09-16)
-Connor asked for the website to catch up with recent app changes and get more visual polish.
-Fixed a real bug first (mountain snow-caps sitting below the true peak tips due to two
-overlapping mountain silhouettes), then:
-1. **13-category sync, site-wide**: added the real `NEW_MEXICAN` category (turquoise, 🌶️,
-   split off from Mexican in the app back in September) and fixed the category chip list, which
-   had drifted (still showed standalone BBQ, was missing Dessert). Rebuilt the whole
-   wheel/chip-generation as one data-driven `CATEGORIES` array to prevent this class of drift
-   recurring.
-2. **Content parity additions**: added a live theme-picker callout (Red/Green Chile/Christmas
-   dots), a "Pick One" step describing the app's pick-history feature, and a "Customize" step
-   describing the wheel's filters (price/distance/open now).
-3. **Pizzazz**: made the wheel demo interactive (real spin → real landing category → 3 real
-   sample restaurants, mirroring the app's own "You landed on..." moment), added scroll-in
-   reveal animations across the page, and added a live-fetched restaurant-count stat plus a
-   static category-count stat near the hero.
-Verified everything live in a real browser (desktop + mobile width) before finishing — confirmed
-the wheel colors/labels, the chip list contents, the spin-to-result flow across multiple
-categories, the live count (pulled live: 844 restaurants), and the scroll reveals all work.
+## Last session summary (2026-12-14): "Southwest Warm" restyle + outage fix
+- **Outage (fixed, pushed `791457d`):** eatabq.app served `200` with **0-byte bodies** (ETag ending `-0`) for index, assets and /ig after the 2026-12-13 TikTok-callback deploy, so the site was blank and the store badges were invisible on phones. The repo was fine; an empty commit + push made Pages redeploy, and that fixed it. **If the site goes blank again:** `curl -sI` + `curl -s -o /dev/null -w "%{size_download}"`; if the size is 0 with ETag `-0`, push an empty commit.
+- **Restyle to match the app's Southwest Warm redesign** (app branch `feature/southwest-warm`; tokens copied from `ui/theme/Palette.kt`): Bricolage Grotesque + DM Sans; sunset-gradient hero with Sandia mountains + drawn gold Zia; the wheel is now an SVG built from `CATEGORIES` (marquee bulbs, rim, gold pointer, Zia hub) overlapping the hero edge; chunky Spin button; result cards mirror the app's restaurant card (category banner). The stats strip was removed and the live count now sits under the Spin button. Category chips aim the wheel. "Make it yours" has 6 theme tiles (same names/tags as `ThemeTile.kt`) that re-theme the page (`data-theme` on `<html>`, saved in localStorage, default `auto` = Sunset/Night by `prefers-color-scheme`).
+- **Mobile store links:** on Android, Play links are rewritten to an `intent://…scheme=market;package=com.android.vending;S.browser_fallback_url=…` URL, so the Play app opens directly (the web listing stalls in Instagram/FB in-app browsers). iOS uses `apps.apple.com/us/app/eat-abq/id6792827854` plus a Smart App Banner meta tag. Each badge link is a fixed-size black button, so it stays tappable even if the image fails to load. Screenshots are now WebP (2.1 MB down to 145 KB) and lazy-loaded.
+- FAQ last item now says it's free to use and free to post as a business for now.
+
+- **Follow-up same day (Connor's feedback):** desktop layout rebuilt: hero = copy + tilted phone showing the real app (`assets/app-wheel.webp`); the wheel demo moved to its own `#spin` section (wheel and Spin button sticky on the left; heading, cuisine chips and results on the right, with a dashed placeholder until the first spin). On mobile the order is head, wheel, results, chips, and the hero copy is left-aligned like the app header so the Zia has its corner. **Zia redrawn with the app's exact `drawZia()` geometry** (ZiaWatermark.kt: ring 7-8u, bars 2.1u wide with 1u gaps, inner bars 16u, outer 12.7u, every bar starting on the ring's outer edge). Header Zia uses `--zia-head` (ink #3B2218 on Sunset, as on the phone; gold on Night). The hub has the app's thin gold ring. Wheel labels are text only, like the app. Theme tile tags copied from the phone (Sunset "Always light", Auto "Default · follows your phone").
+- **New screenshots** captured from the Z Fold 7 cover screen (adb at `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`, not on PATH) in Adobe Sunset, with seasonal backgrounds off: `assets/app-{wheel,results,browse,featured,themes}.webp`, cropped at y 111-2394 (status bar and system nav removed), 540px wide, q84. The old `screenshot-*.png` files were deleted.
 
 ## Next steps
-- Nothing blocking — this was a self-contained polish/content pass. Not committed to git yet
-  (Connor hasn't asked); the working tree has `index.html` changes only.
-- Worth periodically refreshing `SAMPLES` (the spin-demo restaurant data) against the app's
-  current `restaurants.txt` every few months so it doesn't feel stale.
-- If Connor wants "New Mexican" to also get its own dedicated marketing callout beyond the
-  wheel/chips (it's arguably the single most on-brand category this app has), that's a real,
-  bigger idea floated but not built this session — see the conversation this session came from.
+- Ask Connor before pushing to the live site. The FAQ and theme tiles name themes that aren't in the store build until the redesign ships (after 2027-01-01).
+- Optional: a Turquoise Night capture for the hero phone when the page is in Night (skipped: a notification-permission prompt was waiting on the phone).
 
 ## Instagram tracking page (2026-12-08)
 `ig/index.html` (eatabq.app/ig/) redirects phones to their app store, tagged as Instagram (Play referrer + Apple campaign `instagram-bio`). It is the Instagram bio link target; keep both tags. `p/` (Instagram post captions) and `fb/` (Facebook posts) are the same page with their own tags; the Hermes post generator writes those addresses.

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Eat ABQ — Spin the Wheel, Find Your Meal</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
@@ -12,390 +12,533 @@
   <meta property="og:description" content="Spin a food category wheel and get handpicked restaurant suggestions across Albuquerque. Free to download." />
   <meta property="og:url" content="https://eatabq.app" />
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#F8944A" />
+  <meta name="apple-itunes-app" content="app-id=6792827854" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <script>
+    // Apply the saved look before first paint so there's no flash of the default theme.
+    try { var t = localStorage.getItem('eatabq-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
   <style>
-    :root{
-      --sand:#F5E9D6; --sand-deep:#E3C89A; --ink:#3A2A1D; --ink-soft:#6B5230;
-      --terracotta:#C1523A; --ochre:#D9782E; --gold:#F2B705;
-      --red:#D9432E; --maroon:#8C2A45; --olive:#7A8450; --rust:#8B3A1E; --amber:#C98A2B;
-      --duke-red:#D9432E; --duke-dark:#4A0D1A; --footer:#1F0D08;
+    /* ── "Southwest Warm" tokens: same hex values as the app's Palette.kt ── */
+    :root, [data-theme="sunset"]{
+      --bg:#FBF1E4; --surface:#FFFAF3; --surface2:#F5E3CF; --ink:#3B2218; --muted:#7A5A4A;
+      --primary:#C8412B; --primary-dark:#8F2A1A; --on-primary:#FFFFFF; --accent:#0E7774; --gold:#F2A93B;
+      --border:#EBD6C0; --nav-tint:#F6D9CF;
+      --h1:#FFC66B; --h2:#F8944A; --h3:#D9502F; --header-title:#3B2218;
+      --mtn-far:#B5454A; --mtn-near:#7E2A3F; --rim:#7E2A3F; --bulb:#FFF3D1;
+      --header-dir:180deg; --zia-head:#3B2218; color-scheme:light;
     }
+    [data-theme="night"]{
+      --bg:#10242A; --surface:#19343B; --surface2:#244850; --ink:#F4EAD9; --muted:#A9C3C2;
+      --primary:#FF7A59; --primary-dark:#B8452A; --on-primary:#2B0F08; --accent:#3CCFC4; --gold:#FFC857;
+      --border:#2C5560; --nav-tint:#2F5A62;
+      --h1:#1C2F5A; --h2:#8A4A78; --h3:#FF8A5B; --header-title:#FFFFFF;
+      --mtn-far:#143640; --mtn-near:#0A1A20; --rim:#0A1A20; --bulb:#FFF3D1; --zia-head:#FFC857;
+      color-scheme:dark;
+    }
+    @media (prefers-color-scheme: dark){
+      [data-theme="auto"]{
+        --bg:#10242A; --surface:#19343B; --surface2:#244850; --ink:#F4EAD9; --muted:#A9C3C2;
+        --primary:#FF7A59; --primary-dark:#B8452A; --on-primary:#2B0F08; --accent:#3CCFC4; --gold:#FFC857;
+        --border:#2C5560; --nav-tint:#2F5A62;
+        --h1:#1C2F5A; --h2:#8A4A78; --h3:#FF8A5B; --header-title:#FFFFFF;
+        --mtn-far:#143640; --mtn-near:#0A1A20; --rim:#0A1A20; --bulb:#FFF3D1; --zia-head:#FFC857;
+        color-scheme:dark;
+      }
+    }
+    [data-theme="red"]{
+      --bg:#F7DDD3; --surface:#FFF4EE; --surface2:#F2C4B6; --ink:#3A130E; --muted:#7C4034;
+      --primary:#A8281C; --primary-dark:#6E150D; --on-primary:#FFFFFF; --accent:#9E4A0C; --gold:#F2B544;
+      --border:#E8B9AA; --nav-tint:#F2C4B6;
+      --h1:#F08A5D; --h2:#E0623F; --h3:#7E1A14; --header-title:#3A130E;
+      --mtn-far:#8E2118; --mtn-near:#4F0F0B; --rim:#4F0F0B; --bulb:#FFE9C2; --zia-head:#3A130E;
+    }
+    [data-theme="green"]{
+      --bg:#E4ECD2; --surface:#F7FAEC; --surface2:#CFDDB3; --ink:#1D2A14; --muted:#4F6340;
+      --primary:#2F6B3A; --primary-dark:#1B4423; --on-primary:#FFFFFF; --accent:#A3420E; --gold:#F0B33C;
+      --border:#C5D4A6; --nav-tint:#CFDDB3;
+      --h1:#D4E58B; --h2:#78AE55; --h3:#2F6B3A; --header-title:#1D2A14;
+      --mtn-far:#2A6A3C; --mtn-near:#173C22; --rim:#173C22; --bulb:#FBF5CC; --zia-head:#1D2A14;
+    }
+    /* Christmas: the app swaps red/green per tab; on one page, red leads and green backs it up. */
+    [data-theme="christmas"]{
+      --bg:#F6EBDD; --surface:#FFFAF3; --surface2:#EFDCC7; --ink:#2E1A12; --muted:#6E5244;
+      --primary:#A8281C; --primary-dark:#6E150D; --on-primary:#FFFFFF; --accent:#2F6B3A; --gold:#F2B544;
+      --border:#E6CFB8; --nav-tint:#F2C4B6;
+      --h1:#F08A5D; --h2:#C93A26; --h3:#2F6B3A; --header-title:#3A130E;
+      --mtn-far:#2A6A3C; --mtn-near:#173C22; --rim:#173C22; --bulb:#FFE9C2; --zia-head:#3A130E;
+    }
+
     *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;background:var(--sand);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'DM Sans',system-ui,sans-serif;transition:background-color .4s ease,color .4s ease}
     a{color:inherit}
-    h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+    h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+    img{max-width:100%}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-    @keyframes kenBurns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.14) translate(-2.5%,-1.5%)}}
-    @keyframes sunArcH{0%{transform:translate(40px,250px)}50%{transform:translate(400px,60px)}100%{transform:translate(760px,250px)}}
-    @keyframes pulseRing{0%,100%{opacity:.5}50%{opacity:1}}
+    /* ── Nav ── */
+    .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+    .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .brand img{width:34px;height:34px;border-radius:10px;background:#fff;box-shadow:0 2px 0 var(--border)}
+    .brand span{font:800 20px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+    .nav-links{display:flex;gap:6px}
+    .nav-links a{text-decoration:none;font:600 14px 'DM Sans',sans-serif;color:var(--muted);padding:7px 14px;border-radius:50px;transition:background-color .2s,color .2s}
+    .nav-links a:hover{background:var(--nav-tint);color:var(--primary)}
+    .nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:var(--on-primary);text-decoration:none;font:700 14px 'DM Sans',sans-serif;padding:9px 18px;border-radius:50px;box-shadow:0 3px 0 var(--primary-dark);transition:transform .12s,box-shadow .12s}
+    .nav-cta:active{transform:translateY(2px);box-shadow:0 1px 0 var(--primary-dark)}
 
-    .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(245,233,214,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand-deep)}
-    .nav-brand{display:flex;align-items:center;gap:10px}
-    .nav-zia{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#fff;flex-shrink:0}
-    .nav-zia img{width:100%;height:100%;object-fit:contain}
-    .nav-name{font:700 18px 'Space Grotesk',sans-serif}
-    .nav-links{display:flex;gap:24px;font:600 13px Manrope,sans-serif;color:var(--ink-soft)}
-    .nav-links a{text-decoration:none;color:inherit;transition:color .2s}
-    .nav-links a:hover{color:var(--terracotta)}
-    .nav-links span{cursor:default}
-    .store-link{display:inline-flex;align-items:center;transition:transform .2s}
-    .store-link:hover{transform:scale(1.05)}
-    .store-link img{display:block;width:auto}
-    .nav-ctas{display:flex;gap:10px;align-items:center;flex-shrink:0}
-    .nav-ctas img.badge-apple{height:40px}
-    .nav-ctas img.badge-google{height:60px}
-    .store-badges{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-    .store-badges img.badge-apple{height:48px}
-    .store-badges img.badge-google{height:71px}
+    /* ── Store buttons ── */
+    .stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    /* Each link is a real, sized button even before (or without) its badge image, so a slow
+       or failed image never leaves an invisible, untappable link on a phone. */
+    .store{display:inline-flex;align-items:center;justify-content:center;height:52px;border-radius:11px;background:#000;color:#fff;text-decoration:none;font:600 13px 'DM Sans',sans-serif;overflow:hidden;-webkit-tap-highlight-color:rgba(0,0,0,.15);transition:transform .15s}
+    .store.google{width:175px}
+    .store.apple{width:156px}
+    .store img{display:block;height:auto}
+    .store.google img{width:200px;max-width:none}
+    .store.apple img{width:156px}
+    @media (hover:hover){ .store:hover{transform:translateY(-2px)} }
+    .store:active{transform:scale(.97)}
 
-    .hero{position:relative;overflow:hidden;min-height:460px;display:flex;align-items:center}
-    .hero-bg{position:absolute;inset:0;animation:kenBurns 32s ease-in-out infinite alternate}
-    .hero-scene{position:absolute;inset:0}
-    .hero-scene svg{display:block;width:100%;height:100%}
-    .sun{animation:sunArcH 42s linear infinite}
-    .sun-glow{animation:pulseRing 5s ease-in-out infinite}
-    .hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,32,20,.05) 35%,rgba(58,32,20,.7) 100%)}
-    .hero-content{position:relative;z-index:2;padding:50px 50px 30px;max-width:460px}
-    .hero-badge{display:inline-block;background:rgba(242,183,5,.92);color:var(--ink);font:700 12px Manrope,sans-serif;padding:6px 14px;border-radius:50px;margin-bottom:16px}
-    .hero-content h1{font:700 44px/1.1 'Space Grotesk',sans-serif;margin:0 0 16px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-    .hero-content p{font:500 16px/1.6 Manrope,sans-serif;color:rgba(255,255,255,.95);margin:0 0 26px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+    /* ── Hero: the app's Wheel-tab header, scaled up ── */
+    .hero{position:relative;z-index:2;color:var(--header-title)}
+    .hero-art{position:absolute;inset:0;overflow:hidden;background:linear-gradient(var(--header-dir,180deg),var(--h1) 0%,var(--h2) 52%,var(--h3) 100%);transition:background .4s}
+    .hero-art svg{position:absolute;display:block}
+    .hero-sun{left:39%;bottom:70px;width:170px;height:170px;opacity:.9}
+    .hero-sun circle{animation:sunGlow 6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+    @keyframes sunGlow{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.55;transform:scale(1.08)}}
+    .hero-zia{right:4%;top:28px;width:150px;height:150px;color:var(--zia-head)}
+    .hero-mtns{left:0;right:0;bottom:0;width:100%;height:150px}
+    .hero-mtns .far{fill:var(--mtn-far);transition:fill .4s}
+    .hero-mtns .near{fill:var(--mtn-near);transition:fill .4s}
+    .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-top:56px}
+    .hero-copy{padding-bottom:170px}
+    .hero-copy h1{font-size:clamp(44px,5.6vw,80px);font-weight:800;letter-spacing:-.035em;line-height:.98;margin-bottom:20px;max-width:12ch}
+    .hero-copy p{font:500 19px/1.5 'DM Sans',sans-serif;max-width:32ch;margin:0 0 28px}
+    .hero-note{font:600 13px 'DM Sans',sans-serif;margin-top:16px;opacity:.85}
+    .hero-phone{align-self:end;justify-self:center;margin-bottom:-90px;position:relative}
+    .hero-phone .phone{width:290px;transform:rotate(3deg)}
 
-    .wheel-section{padding:44px;text-align:center}
-    .wheel-section h2{font:700 22px 'Space Grotesk',sans-serif;color:var(--ink);margin:0 0 18px}
-    .wheel-row{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap}
-    .wheel-zia{width:150px;flex-shrink:0;transition:transform .3s;mix-blend-mode:multiply}
-    .wheel-zia img{width:100%;display:block}
-    .wheel-zia.left:hover{transform:scale(1.08) rotate(-6deg)}
-    .wheel-zia.right:hover{transform:scale(1.08) rotate(6deg)}
-    .wheel-col{display:flex;flex-direction:column;align-items:center;gap:14px}
-    .wheel-wrap{position:relative;width:280px;height:280px;transition:transform .3s}
-    .wheel-wrap:hover{transform:scale(1.03)}
-    .wheel-pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:16px solid var(--ink);z-index:2}
-    .wheel{
-      cursor:pointer;width:280px;height:280px;border-radius:50%;border:7px solid #fff;
-      box-shadow:0 18px 40px rgba(0,0,0,.22);position:relative;
-      background:conic-gradient(#E53935 0deg 27.69deg,#00897B 27.69deg 55.38deg,#1565C0 55.38deg 83.08deg,#2E7D32 83.08deg 110.77deg,#6A1B9A 110.77deg 138.46deg,#00695C 138.46deg 166.15deg,#F57F17 166.15deg 193.85deg,#4527A0 193.85deg 221.54deg,#0277BD 221.54deg 249.23deg,#006064 249.23deg 276.92deg,#558B2F 276.92deg 304.62deg,#AD1457 304.62deg 332.31deg,#455A64 332.31deg 360deg);
-      transition:transform 2.4s cubic-bezier(.15,.65,.2,1);
-    }
-    .wheel span{position:absolute;transform:translate(-50%,-50%);color:#fff;font:700 10px Manrope,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap;transition:transform 2.4s cubic-bezier(.15,.65,.2,1)}
-    .wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #fff}
-    .spin-btn{background:var(--terracotta);color:#fff;font:700 14px Manrope,sans-serif;padding:12px 30px;border:none;border-radius:50px;cursor:pointer;box-shadow:0 10px 22px rgba(193,82,58,.35);transition:transform .2s}
-    .spin-btn:hover{transform:scale(1.05)}
+    /* ── Wheel (built in JS as SVG) ── */
+    .wheel-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(40,12,6,.28));cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+    .wheel-spin{transform-origin:200px 200px;transition:transform 3.4s cubic-bezier(.12,.68,.16,1)}
+    .wheel-label{font:700 14.5px 'DM Sans',sans-serif;pointer-events:none}
+    .bulb{fill:var(--bulb);animation:bulb 1.4s steps(1,end) infinite}
+    .bulb.odd{animation-delay:-.7s}
+    @keyframes bulb{0%{opacity:1}50%{opacity:.28}}
+    .rim{fill:var(--rim);transition:fill .4s}
+    .gold-ring{stroke:var(--gold)}
+    .hub-outer{fill:var(--rim)} .hub-inner{fill:var(--primary)}
+    .pointer{fill:var(--gold);stroke:var(--rim);stroke-width:3;stroke-linejoin:round}
+    .wheel-sep{stroke:var(--surface);stroke-width:2}
 
-    .categories{padding:44px;background:var(--sand-deep);text-align:center}
-    .categories h2{font:700 22px 'Space Grotesk',sans-serif;color:var(--ink);margin:0 0 18px}
-    .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:680px;margin:0 auto}
-    .chip{color:#fff;border-radius:50px;padding:7px 14px;font:600 12.5px Manrope,sans-serif;display:inline-block;transition:transform .2s,box-shadow .2s,opacity .5s ease;opacity:0}
-    .chip:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 8px 16px rgba(0,0,0,.2)}
-    .chip.c1{background:var(--red)} .chip.c2{background:var(--amber)} .chip.c3{background:var(--rust)}
-    .chip.c4{background:var(--olive)} .chip.c5{background:var(--ochre)} .chip.c6{background:var(--maroon)}
+    /* ── Spin section: wheel on the left, cuisines + results beside it ── */
+    .spin{position:relative;z-index:1;padding:140px 0 96px}
+    .spin-grid{display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);grid-template-areas:"stage head" "stage chips" "stage result";grid-template-rows:auto auto 1fr;gap:20px 64px;align-items:start}
+    .spin-head{grid-area:head}
+    .spin-head h2{font-size:clamp(32px,3.6vw,46px);font-weight:800;margin-bottom:10px}
+    .spin-head p{color:var(--muted);margin:0;max-width:46ch;font-size:17px}
+    .spin-stage{grid-area:stage;display:flex;flex-direction:column;align-items:center;gap:14px;position:sticky;top:88px}
+    #wheelMount{width:100%}
+    .chips{grid-area:chips;display:flex;flex-wrap:wrap;gap:8px}
+    .result-slot{grid-area:result;min-height:420px}
+    .result-empty{height:100%;min-height:420px;border:2px dashed var(--border);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:24px}
+    .result-empty svg{width:64px;height:64px;color:var(--border)}
+    .result-empty p{margin:0;font-weight:600}
+    .result-slot.has-result .result-empty{display:none}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:50px;padding:7px 14px 7px 10px;font:600 14px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 2px 0 var(--border);transition:transform .15s,background-color .2s,border-color .2s}
+    .chip i{width:12px;height:12px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+    @media (hover:hover){ .chip:hover{transform:translateY(-2px);border-color:var(--primary)} }
+    .chip:active{transform:translateY(1px)}
+    .chip[aria-pressed="true"]{background:var(--nav-tint);border-color:var(--primary)}
 
-    .how{padding:44px;background:var(--sand)}
-    .how h2{text-align:center;font:700 22px 'Space Grotesk',sans-serif;color:var(--ink);margin:0 0 26px}
-    .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px}
-    .how-item{text-align:center}
-    .how-icon{font-size:32px;margin-bottom:10px;display:inline-block;transition:transform .25s}
-    .how-icon:hover{transform:scale(1.25) rotate(-8deg)}
-    .how-item h3{font:700 14px Manrope,sans-serif;margin:0 0 6px;color:var(--ink)}
-    .how-item p{font:500 12.5px/1.5 Manrope,sans-serif;color:var(--ink-soft);margin:0}
-    .theme-dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
-    .theme-dot{width:13px;height:13px;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-    .theme-dot.red{background:#D9432E}
-    .theme-dot.green{background:#4C7A2F}
-    .theme-dot.xmas{background:linear-gradient(90deg,#D9432E 50%,#4C7A2F 50%)}
-    .how-grid .how-item:nth-child(1){transition-delay:0s}
-    .how-grid .how-item:nth-child(2){transition-delay:.08s}
-    .how-grid .how-item:nth-child(3){transition-delay:.16s}
-    .how-grid .how-item:nth-child(4){transition-delay:.24s}
-    .how-grid .how-item:nth-child(5){transition-delay:.32s}
-    .how-grid .how-item:nth-child(6){transition-delay:.4s}
+    .spin-btn{width:min(320px,100%);height:66px;border:none;border-radius:50px;background:var(--primary);color:var(--on-primary);font:800 26px 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 0 var(--primary-dark);transition:transform .1s,box-shadow .1s,opacity .2s;-webkit-tap-highlight-color:transparent}
+    .spin-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--primary-dark)}
+    .spin-btn:disabled{opacity:.75;cursor:progress}
+    .spin-caption{font:500 14px 'DM Sans',sans-serif;color:var(--muted);text-align:center}
 
-    .stats-strip{background:linear-gradient(180deg,var(--sand-deep),var(--sand));padding:30px 20px}
-    .stats-inner{display:flex;justify-content:center;gap:52px;flex-wrap:wrap;max-width:720px;margin:0 auto;text-align:center}
-    .stat{display:flex;flex-direction:column;gap:2px}
-    .stat-num{font:700 30px 'Space Grotesk',sans-serif;color:var(--terracotta)}
-    .stat-label{font:600 11.5px Manrope,sans-serif;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+    .result{width:100%;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+    .result.show{grid-template-rows:1fr;opacity:1}
+    .result-inner{overflow:hidden;min-height:0;padding-bottom:6px}
+    .result-head{padding:0 0 12px}
+    .result-head small{display:block;font:600 13px 'DM Sans',sans-serif;color:var(--muted)}
+    .result-head strong{font:800 30px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+    .cards{display:flex;flex-direction:column;gap:12px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 4px 0 var(--border);opacity:0;transform:translateY(10px)}
+    .result.show .card{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) forwards}
+    .result.show .card:nth-child(2){animation-delay:.08s}
+    .result.show .card:nth-child(3){animation-delay:.16s}
+    @keyframes cardIn{to{opacity:1;transform:none}}
+    .card-banner{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 9 L6 3 L12 9 L18 3 L24 9' fill='none' stroke='white' stroke-opacity='.2' stroke-width='2'/%3E%3C/svg%3E")}
+    .pill-cat{background:#fff;color:#2b1a12;font:700 12.5px 'DM Sans',sans-serif;padding:4px 11px;border-radius:50px}
+    .pill-type{background:rgba(0,0,0,.32);color:#fff;font:600 12px 'DM Sans',sans-serif;padding:4px 11px;border-radius:50px}
+    .card-body{padding:12px 14px 14px}
+    .card-name{font:700 20px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em;margin-bottom:4px}
+    .card-meta{display:flex;align-items:center;gap:7px;font:500 14px 'DM Sans',sans-serif;color:var(--muted)}
+    .card-meta b{color:var(--ink)}
+    .card-meta svg{width:15px;height:15px;color:var(--gold)}
+    .result-note{font:500 13px/1.45 'DM Sans',sans-serif;color:var(--muted);margin:16px 0 0}
 
-    .spin-result{max-width:320px;margin:0 auto;display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease,grid-template-rows .4s ease}
-    .spin-result.visible{opacity:1;transform:translateY(0);grid-template-rows:1fr}
-    .spin-result-inner{overflow:hidden;min-height:0;padding-top:16px}
-    .spin-result-body{background:#fff;border-radius:16px;box-shadow:0 12px 26px rgba(0,0,0,.16);padding:16px 18px}
-    .spin-result-header{font:700 14px 'Space Grotesk',sans-serif;color:var(--ink);margin-bottom:10px;text-align:center}
-    .sample-list{display:flex;flex-direction:column;gap:8px}
-    .sample-card{display:flex;flex-direction:column;gap:1px;text-align:left;padding:8px 10px;background:var(--sand);border-radius:10px}
-    .sample-name{font:700 13px Manrope,sans-serif;color:var(--ink)}
-    .sample-meta{font:500 11.5px Manrope,sans-serif;color:var(--ink-soft)}
-    .spin-result-note{margin-top:10px;font:500 10.5px/1.4 Manrope,sans-serif;color:var(--ink-soft);text-align:center}
+    /* ── Sections ── */
+    section{scroll-margin-top:72px}
+    .sec{padding:88px 0}
+    .sec-head{max-width:640px;margin-bottom:44px}
+    .sec-head h2{font-size:clamp(32px,4vw,50px);font-weight:800;margin-bottom:12px}
+    .sec-head p{color:var(--muted);font-size:18px;margin:0}
 
-    /* ── Scroll reveal ── */
-    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-    .reveal.visible{opacity:1;transform:translateY(0)}
-    .categories.visible .chip{opacity:1}
-    @media (prefers-reduced-motion: reduce){
-      .reveal,.reveal.visible,.chips .chip,.chips.visible .chip{transition:none;opacity:1;transform:none}
-    }
+    /* How it works: a trail, not a grid of boxes */
+    .how{background:var(--surface2);transition:background-color .4s}
+    .trail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+    .trail::before{content:"";position:absolute;top:36px;left:12%;right:12%;border-top:3px dashed var(--primary);opacity:.35}
+    .trail li{position:relative}
+    .trail .ico{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);box-shadow:0 4px 0 var(--primary-dark);margin-bottom:20px}
+    .trail .ico svg{width:34px;height:34px}
+    .trail h3{font-size:26px;font-weight:800;margin-bottom:8px}
+    .trail p{margin:0;color:var(--muted);max-width:32ch}
 
-    .featured{padding:44px;background:var(--sand-deep)}
-    .featured-inner{max-width:840px;margin:0 auto;display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center}
-    .featured-inner img{width:220px;border-radius:20px;border:6px solid var(--ink);box-shadow:0 16px 30px rgba(0,0,0,.18);flex-shrink:0;transition:transform .3s}
-    .featured-inner img:hover{transform:translateY(-10px) rotate(-2deg)}
-    .featured-text{flex:1;min-width:260px;max-width:420px}
-    .featured-text h2{font:700 22px 'Space Grotesk',sans-serif;color:var(--ink);margin:0 0 10px}
-    .featured-text p{font:500 14px/1.6 Manrope,sans-serif;color:var(--ink-soft);margin:0 0 18px}
-    .featured-tags{display:flex;flex-wrap:wrap;gap:8px}
-    .featured-tags span{background:#fff;color:var(--ink);border-radius:50px;padding:6px 13px;font:600 12px Manrope,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+    /* Make it yours: features + live theme picker */
+    .yours .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+    .feat-list{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
+    .feat-list li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+    .feat-list .fi{width:44px;height:44px;border-radius:14px;background:var(--nav-tint);color:var(--primary);display:grid;place-items:center}
+    .feat-list .fi svg{width:22px;height:22px}
+    .feat-list h3{font-size:19px;font-weight:700;margin:2px 0 3px}
+    .feat-list p{margin:0;color:var(--muted);font-size:15px}
+    .looks h3{font-size:22px;font-weight:800;margin-bottom:4px}
+    .looks > p{margin:0 0 16px;color:var(--muted);font-size:15px}
+    .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .tile{position:relative;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:0 0 12px;cursor:pointer;color:var(--ink);font:inherit;overflow:hidden;box-shadow:0 3px 0 var(--border);transition:transform .15s,border-color .2s,box-shadow .2s}
+    @media (hover:hover){ .tile:hover{transform:translateY(-3px)} }
+    .tile[aria-checked="true"]{border:3px solid var(--primary);padding-bottom:10px}
+    .tile[aria-checked="true"] .mini{margin:-2px -2px 0}
+    .tile .check{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:none;place-items:center;z-index:2}
+    .tile[aria-checked="true"] .check{display:grid}
+    .tile .check svg{width:14px;height:14px}
+    .mini{display:block;height:92px;position:relative;border-bottom:1px solid rgba(0,0,0,.06)}
+    .mini .m-head{position:absolute;left:0;right:0;top:0;height:46px}
+    .mini .m-wheel{position:absolute;left:12px;top:30px;width:40px;height:40px;border-radius:50%;border:3px solid;background:conic-gradient(#E53935 0 28deg,#00897B 0 55deg,#1565C0 0 83deg,#2E7D32 0 111deg,#6A1B9A 0 138deg,#00695C 0 166deg,#F57F17 0 194deg,#4527A0 0 222deg,#0277BD 0 249deg,#006064 0 277deg,#558B2F 0 305deg,#AD1457 0 332deg,#455A64 0 360deg)}
+    .mini .m-pill{position:absolute;left:62px;right:14px;top:56px;height:14px;border-radius:50px}
+    .mini .m-line{position:absolute;left:62px;right:40px;top:76px;height:6px;border-radius:50px;opacity:.35}
+    .tile b{display:block;font:700 15px 'DM Sans',sans-serif;padding:10px 12px 0}
+    .tile small{display:block;font:500 12.5px 'DM Sans',sans-serif;color:var(--muted);padding:0 12px}
 
-    .screens{padding:36px 40px;background:var(--sand);text-align:center}
-    .screens-row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
-    .screens img{width:170px;border-radius:20px;border:6px solid var(--ink);box-shadow:0 16px 30px rgba(0,0,0,.18);transition:transform .3s}
-    .screens img.mid{margin-top:18px}
-    .screens img:not(.mid):hover{transform:translateY(-10px) rotate(-2deg)}
-    .screens img.mid:hover{transform:translateY(-10px) rotate(2deg)}
+    /* Featured */
+    .featured{background:var(--surface2);transition:background-color .4s}
+    .featured .wrap{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
+    .phone{width:250px;border-radius:34px;border:8px solid var(--ink);background:var(--ink);box-shadow:0 24px 40px rgba(40,12,6,.22);overflow:hidden;display:block}
+    .phone img{display:block;width:100%;height:auto;border-radius:26px}
+    .promo-tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+    .promo-tags span{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:50px;padding:6px 13px;font:600 13.5px 'DM Sans',sans-serif}
+    .promo-tags i{width:10px;height:10px;border-radius:3px}
+    .biz{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px 20px;box-shadow:0 4px 0 var(--border);display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;max-width:520px}
+    .biz .free{background:var(--gold);color:#2b1a12;font:800 15px 'Bricolage Grotesque',sans-serif;padding:8px 14px;border-radius:14px;transform:rotate(-4deg)}
+    .biz p{margin:0;font-size:15px;color:var(--muted)}
+    .biz p strong{color:var(--ink)}
 
-    .faq{padding:44px;background:var(--sand);text-align:center}
-    .faq h2{font:700 22px 'Space Grotesk',sans-serif;color:var(--ink);margin:0 0 22px}
-    .faq-list{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:10px;text-align:left}
-    .faq-item{background:#fff;border:1px solid var(--sand-deep);border-radius:12px;overflow:hidden;transition:border-color .2s}
-    .faq-item:hover{border-color:var(--terracotta)}
-    .faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;font:700 14px Manrope,sans-serif;color:var(--ink)}
+    /* Screens */
+    .screens{padding:88px 0 40px}
+    .screens-row{display:flex;justify-content:center;gap:28px;align-items:flex-start}
+    .screens .phone{width:220px}
+    .screens .phone.mid{margin-top:40px}
+
+    /* FAQ */
+    .faq-list{max-width:780px;display:flex;flex-direction:column;gap:12px}
+    .faq-item{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 3px 0 var(--border);transition:border-color .2s}
+    .faq-item[open]{border-color:var(--primary)}
+    .faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font:700 17px 'DM Sans',sans-serif}
     .faq-item summary::-webkit-details-marker{display:none}
-    .faq-item summary::after{content:'+';flex-shrink:0;font:700 20px 'Space Grotesk',sans-serif;color:var(--terracotta);transition:transform .25s}
+    .faq-item summary::after{content:"";flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--nav-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C8412B' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .25s}
     .faq-item[open] summary::after{transform:rotate(45deg)}
-    .faq-item p{margin:0;padding:0 20px 18px;font:500 13.5px/1.6 Manrope,sans-serif;color:var(--ink-soft)}
+    .faq-item p{margin:0;padding:0 22px 20px;color:var(--muted);max-width:68ch}
+    .faq-item p a{color:var(--primary);font-weight:600}
 
-    .duke{background:linear-gradient(120deg,var(--duke-red),var(--duke-dark));padding:40px;text-align:center}
-    .duke h2{font:700 22px 'Space Grotesk',sans-serif;color:#fff;margin:0 0 8px}
-    .duke p{font:500 14px/1.6 Manrope,sans-serif;color:rgba(255,255,255,.8);max-width:420px;margin:0 auto}
-
-    footer{background:var(--footer);color:rgba(255,255,255,.6);text-align:center;padding:26px;font:500 12px Manrope,sans-serif}
-    .footer-links{display:flex;justify-content:center;gap:18px;margin-bottom:8px}
-    .footer-links a{color:rgba(255,255,255,.85);text-decoration:none}
+    /* Closing band: a short sunset header, mountains and all */
+    .closer{position:relative;overflow:hidden;color:var(--header-title);background:linear-gradient(180deg,var(--h1),var(--h2) 55%,var(--h3));padding:80px 0 170px;text-align:center;transition:background .4s}
+    .closer h2{font-size:clamp(36px,5vw,62px);font-weight:800;margin-bottom:10px}
+    .closer p{font:500 18px 'DM Sans',sans-serif;margin:0 0 26px}
+    .closer .stores{justify-content:center}
+    .closer svg.mtns{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px}
+    .closer .far{fill:var(--mtn-far)} .closer .near{fill:var(--mtn-near)}
+    footer{background:var(--mtn-near);color:rgba(255,255,255,.72);text-align:center;padding:4px 20px 32px;font:500 13px 'DM Sans',sans-serif;transition:background-color .4s}
+    .footer-links{display:flex;justify-content:center;gap:22px;margin-bottom:8px}
+    .footer-links a{color:#fff;text-decoration:none;font-weight:600}
     .footer-links a:hover{text-decoration:underline}
-    .footer-copy{opacity:.6}
+
+    /* Scroll reveal: content is visible by default; JS opts sections in. */
+    .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+    .js .reveal.in{opacity:1;transform:none}
+
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+      .js .reveal{opacity:1;transform:none}
+      .card{opacity:1;transform:none}
+    }
 
     /* ── Responsive ── */
-    @media (max-width: 860px){
-      .nav{padding:12px 20px}
+    @media (min-width: 961px) and (max-width: 1320px){
+      .hero-phone{justify-self:start}
+      .hero-zia{width:104px;height:104px;right:20px;top:22px}
+    }
+    @media (max-width: 960px){
       .nav-links{display:none}
-      .hero{min-height:400px}
-      .hero-content{padding:36px 24px 26px;max-width:100%}
-      .hero-content h1{font-size:34px}
-      .wheel-section,.categories,.how,.faq{padding:32px 20px}
-      .featured{padding:32px 20px}
-      .featured-inner{gap:24px}
-      .screens{padding:28px 20px}
-      .duke{padding:32px 20px}
-      .wheel-zia{width:90px}
+      .hero .wrap{grid-template-columns:1fr;padding-top:32px;gap:28px}
+      .hero-copy{padding-bottom:0}
+      .hero-copy h1{max-width:9.5ch;padding-right:8px}
+      .hero-phone{justify-self:center}
+      .hero-phone{margin-bottom:-120px}
+      .hero-phone .phone{width:230px}
+      .hero-sun{bottom:60px;left:-30px;width:130px;height:130px}
+      .hero-zia{width:84px;height:84px;right:14px;top:26px}
+      .hero-mtns{height:120px}
+      .spin{padding-top:160px}
+      .spin-grid{grid-template-columns:1fr;grid-template-areas:"head" "stage" "result" "chips";gap:24px}
+      .spin-head{text-align:center}
+      .spin-head p{margin:0 auto}
+      .spin-stage{position:static;width:min(400px,100%);justify-self:center}
+      .chips{justify-content:center}
+      .result-slot,.result-empty{min-height:0}
+      .result-empty{display:none}
+      .trail{grid-template-columns:1fr;gap:28px}
+      .trail::before{top:36px;bottom:36px;left:35px;right:auto;border-top:0;border-left:3px dashed var(--primary)}
+      .trail li{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center}
+      .trail .ico{margin:0}
+      .trail h3{font-size:22px}
+      .yours .wrap{grid-template-columns:1fr;gap:44px}
+      .featured .wrap{grid-template-columns:1fr;gap:36px;justify-items:center}
+      .featured .phone{width:210px}
+      .sec{padding:64px 0}
     }
-
     @media (max-width: 640px){
-      .hero-content h1{font-size:28px}
-      .hero-content p{font-size:14px}
-      .wheel-zia{display:none}
-      .wheel-wrap,.wheel{width:230px;height:230px}
-      .wheel span{font-size:9px}
-      .how-grid{grid-template-columns:repeat(2,1fr);gap:26px 16px}
-      .screens img{width:130px}
-      .screens img.mid{margin-top:14px}
-      .featured-inner img{width:150px}
+      .wrap{padding:0 20px}
+      .nav .wrap{height:58px}
+      .nav-cta{padding:8px 14px;font-size:13px}
+      .hero-copy p{font-size:17px}
+      .tiles{grid-template-columns:repeat(2,1fr)}
+      .screens-row{gap:12px}
+      .screens .phone{width:31%;border-width:4px;border-radius:18px}
+      .screens .phone img{border-radius:14px}
+      .screens .phone.mid{margin-top:20px}
+      .biz{grid-template-columns:1fr;text-align:left}
+      .biz .free{justify-self:start}
+      .faq-item summary{font-size:16px;padding:16px 18px}
+      .faq-item p{padding:0 18px 18px}
+      .closer{padding:64px 0 140px}
     }
-
-    @media (max-width: 400px){
-      .nav-name{display:none}
-      .hero-content h1{font-size:24px}
-      .wheel-wrap,.wheel{width:200px;height:200px}
-      .wheel-pointer{top:-12px}
-      .wheel-hub{width:13px;height:13px}
-      .screens-row{gap:14px}
-      .screens img{width:104px;border-width:4px;border-radius:14px}
+    @media (max-width: 380px){
+      .store.google{width:160px} .store.google img{width:183px}
+      .store.apple{width:142px} .store.apple img{width:142px}
+      .store{height:48px}
     }
   </style>
 </head>
 <body>
 
-<div class="nav">
-  <div class="nav-brand">
-    <div class="nav-zia"><img src="apple-touch-icon.png" alt="Eat ABQ app icon"></div>
-    <span class="nav-name">Eat ABQ</span>
-  </div>
-  <div class="nav-links"><a href="#how">How it works</a><a href="#categories">Categories</a><a href="#featured">Featured</a><a href="#faq">FAQ</a></div>
-  <div class="nav-ctas">
-    <a href="https://play.google.com/store/apps/details?id=com.connorosterberg.eatabq" class="store-link" aria-label="Get it on Google Play"><img class="badge-google" src="assets/google-play-badge.png" alt="Get it on Google Play"></a>
-    <a href="https://apps.apple.com/app/id6792827854" class="store-link" aria-label="Download on the App Store"><img class="badge-apple" src="assets/app-store-badge.svg" alt="Download on the App Store"></a>
-  </div>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- New Mexico Zia sun, drawn: a ring with four groups of four rays. -->
+    <!-- Same geometry as the app's drawZia() (ZiaWatermark.kt), in its units:
+         ring 7-8u, bars 2.1u wide with 1u gaps, inner bars 16u and outer 12.7u
+         past the ring, and every bar starts exactly on the ring's outer edge. -->
+    <symbol id="zia" viewBox="-25.2 -25.2 50.4 50.4">
+      <circle r="7.5" fill="none" stroke="currentColor" stroke-width="1"/>
+      <g id="ziaArm" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <line x1="-4.65" y1="-6.510" x2="-4.65" y2="-20.70"/><line x1="-1.55" y1="-7.848" x2="-1.55" y2="-24.00"/><line x1="1.55" y1="-7.848" x2="1.55" y2="-24.00"/><line x1="4.65" y1="-6.510" x2="4.65" y2="-20.70"/>
+      </g>
+      <use href="#ziaArm" transform="rotate(90)"/>
+      <use href="#ziaArm" transform="rotate(180)"/>
+      <use href="#ziaArm" transform="rotate(270)"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+  </defs>
+</svg>
 
-<div class="hero">
-  <div class="hero-bg">
-    <div class="hero-scene">
-      <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <!-- Sky colors cycle sunset -> midday blue -> sunset over 42s, synced to the sun's arc (.sun below):
-               the sun sits low on the horizon at 0%/100% of the arc (sunset tones) and at its peak at 50% (daytime blue). -->
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FFCB6B"><animate attributeName="stop-color" values="#FFCB6B;#AEE2FB;#FFCB6B" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/></stop>
-            <stop offset="35%" stop-color="#F2622E"><animate attributeName="stop-color" values="#F2622E;#6FB6E8;#F2622E" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/></stop>
-            <stop offset="75%" stop-color="#C8122E"><animate attributeName="stop-color" values="#C8122E;#3E86C4;#C8122E" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/></stop>
-            <stop offset="100%" stop-color="#4A0D1A"><animate attributeName="stop-color" values="#4A0D1A;#BEE0F2;#4A0D1A" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/></stop>
-          </linearGradient>
-          <radialGradient id="sunGrad" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFAE0"/><stop offset="55%" stop-color="#FFD873"/><stop offset="100%" stop-color="#F2A23B"/></radialGradient>
-        </defs>
-        <rect width="800" height="300" fill="url(#sky)"/>
-        <g class="sun">
-          <circle class="sun-glow" cx="0" cy="0" r="58" fill="#FFE29A" opacity=".3"/>
-          <g fill="#FFD873" opacity=".85">
-            <polygon points="-4,-32 4,-32 0,-50"/><polygon points="-4,-32 4,-32 0,-50" transform="rotate(45)"/><polygon points="-4,-32 4,-32 0,-50" transform="rotate(90)"/><polygon points="-4,-32 4,-32 0,-50" transform="rotate(135)"/><polygon points="-4,-32 4,-32 0,-50" transform="rotate(180)"/><polygon points="-4,-32 4,-32 0,-50" transform="rotate(225)"/><polygon points="-4,-32 4,-32 0,-50" transform="rotate(270)"/><polygon points="-4,-32 4,-32 0,-50" transform="rotate(315)"/>
-          </g>
-          <circle cx="0" cy="0" r="27" fill="url(#sunGrad)" stroke="#FFE9B0" stroke-width="2"/>
-        </g>
-        <!-- mountains render AFTER the sun in document order so they occlude it below the ridgeline.
-             Fills cycle sunset -> daytime brown/green -> sunset in lockstep with the sky gradient above. -->
-        <path d="M0,220 L60,160 L110,200 L170,120 L230,190 L300,140 L360,205 L420,150 L480,210 L540,155 L610,215 L680,165 L740,205 L800,175 L800,300 L0,300 Z" fill="#8C2A45">
-          <animate attributeName="fill" values="#8C2A45;#7C8F5E;#8C2A45" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/>
-        </path>
-        <path d="M0,260 L90,190 L150,230 L230,170 L300,235 L400,180 L470,240 L560,185 L650,245 L730,200 L800,235 L800,300 L0,300 Z" fill="#D9432E">
-          <animate attributeName="fill" values="#D9432E;#5C4A32;#D9432E" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/>
-        </path>
-        <polygon points="159,135 170,120 183,135" fill="#FFE9C2" opacity=".95">
-          <animate attributeName="opacity" values=".95;.15;.95" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/>
-        </polygon>
-        <polygon points="279,155 300,140 314,155" fill="#FFE9C2" opacity=".95">
-          <animate attributeName="opacity" values=".95;.15;.95" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/>
-        </polygon>
-        <polygon points="215,180 230,170 245,182" fill="#FFE9C2" opacity=".95">
-          <animate attributeName="opacity" values=".95;.15;.95" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/>
-        </polygon>
-        <polygon points="404,165 420,150 435,165" fill="#FFE9C2" opacity=".95">
-          <animate attributeName="opacity" values=".95;.15;.95" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/>
-        </polygon>
-        <polygon points="524,170 540,155 558,170" fill="#FFE9C2" opacity=".95">
-          <animate attributeName="opacity" values=".95;.15;.95" keyTimes="0;0.5;1" dur="42s" repeatCount="indefinite"/>
-        </polygon>
-        <path d="M0,300 L0,270 L100,255 L220,270 L340,250 L460,272 L600,252 L720,268 L800,258 L800,300 Z" fill="#3A2A1D"/>
-        <path d="M120,300 C200,280 260,290 340,270 C420,250 480,265 560,280 C620,290 680,285 750,300" stroke="#F2D9A0" stroke-width="9" fill="none" opacity=".35"/>
-      </svg>
-    </div>
-    <div class="hero-scrim"></div>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="apple-touch-icon.png" alt="" width="34" height="34"><span>Eat ABQ</span></a>
+    <div class="nav-links"><a href="#how">How it works</a><a href="#yours">Themes</a><a href="#featured">Featured</a><a href="#faq">FAQ</a></div>
+    <a class="nav-cta js-store" href="#get" data-store="auto">Get the app</a>
   </div>
-  <div class="hero-content">
-    <div class="hero-badge">505 forever · Free to download</div>
-    <h1>Can't decide<br>where to eat?</h1>
-    <p>Spin the wheel, land on a craving, discover real Albuquerque spots.</p>
-    <div class="store-badges">
-      <a href="https://play.google.com/store/apps/details?id=com.connorosterberg.eatabq" class="store-link"><img class="badge-google" src="assets/google-play-badge.png" alt="Get it on Google Play"></a>
-      <a href="https://apps.apple.com/app/id6792827854" class="store-link"><img class="badge-apple" src="assets/app-store-badge.svg" alt="Download on the App Store"></a>
-    </div>
-  </div>
-</div>
+</nav>
 
-<div class="stats-strip reveal">
-  <div class="stats-inner">
-    <div class="stat"><span class="stat-num" id="statRestaurants">800+</span><span class="stat-label">Real ABQ restaurants</span></div>
-    <div class="stat"><span class="stat-num" id="statCategories">13</span><span class="stat-label">Food categories</span></div>
-    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free, no account</span></div>
+<header class="hero" id="top">
+  <div class="hero-art" aria-hidden="true">
+    <svg class="hero-sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFF3D1"/><circle cx="50" cy="50" r="30" fill="#FFF3D1" style="animation:none;opacity:.7"/></svg>
+    <svg class="hero-zia"><use href="#zia"/></svg>
+    <svg class="hero-mtns" viewBox="0 0 1440 150" preserveAspectRatio="none">
+      <path class="far" d="M0,92 L90,58 L170,80 L270,26 L350,64 L430,40 L520,78 L610,34 L700,70 L790,44 L880,84 L980,30 L1070,66 L1160,46 L1250,80 L1350,40 L1440,70 L1440,150 L0,150 Z"/>
+      <path class="near" d="M0,118 L120,84 L220,108 L330,72 L450,112 L560,86 L690,116 L800,80 L930,114 L1050,88 L1170,118 L1290,92 L1440,112 L1440,150 L0,150 Z"/>
+    </svg>
   </div>
-</div>
-
-<div class="wheel-section reveal">
-  <h2>Spin to Decide</h2>
-  <div class="wheel-row">
-    <div class="wheel-zia left"><img src="assets/zia-symbol.png" alt=""></div>
-    <div class="wheel-col">
-      <div class="wheel-wrap">
-        <div class="wheel-pointer"></div>
-        <div class="wheel" id="wheel">
-          <div class="wheel-hub"></div>
-        </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Can't decide where to eat? Spin it.</h1>
+      <p>One spin lands on a craving. Then you get real Albuquerque spots that serve it.</p>
+      <div class="stores" id="get">
+        <a class="store google js-store" data-store="google" href="https://play.google.com/store/apps/details?id=com.connorosterberg.eatabq" aria-label="Get it on Google Play"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="200" height="77" fetchpriority="high"></a>
+        <a class="store apple js-store" data-store="apple" href="https://apps.apple.com/us/app/eat-abq/id6792827854" aria-label="Download on the App Store"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="156" height="52" fetchpriority="high"></a>
       </div>
-      <button class="spin-btn" id="spinBtn">Spin Again!</button>
-      <div class="spin-result" id="spinResult"></div>
+      <div class="hero-note">Free · No account · 505 forever</div>
     </div>
-    <div class="wheel-zia right"><img src="assets/zia-symbol.png" alt=""></div>
-  </div>
-</div>
-
-<div class="categories reveal" id="categories">
-  <h2><span id="categoryCount">13</span> Food Categories</h2>
-  <div class="chips" id="chipsContainer"></div>
-</div>
-
-<div class="how reveal" id="how">
-  <h2>How it works</h2>
-  <div class="how-grid">
-    <div class="how-item"><div class="how-icon">🎡</div><h3>Spin</h3><p>Pick a craving or let fate choose.</p></div>
-    <div class="how-item"><div class="how-icon">🍽️</div><h3>Discover</h3><p>Up to 5 handpicked ABQ restaurants.</p></div>
-    <div class="how-item"><div class="how-icon">✅</div><h3>Pick One</h3><p>Tap "Pick this one!" so it's remembered for next time.</p></div>
-    <div class="how-item"><div class="how-icon">❤️</div><h3>Save</h3><p>Favorite spots, track visits, build a want-to-go list.</p></div>
-    <div class="how-item">
-      <div class="how-icon">🎨</div><h3>Customize</h3><p>Filter by price, distance &amp; open now. Pick a theme, too.</p>
-      <div class="theme-dots"><span class="theme-dot red" title="Red Chile"></span><span class="theme-dot green" title="Green Chile"></span><span class="theme-dot xmas" title="Christmas (both!)"></span></div>
+    <div class="hero-phone">
+      <div class="phone"><img src="assets/app-wheel.webp" alt="The Eat ABQ app's Wheel screen in the Adobe Sunset theme" width="540" height="1142" fetchpriority="high"></div>
     </div>
-    <div class="how-item"><div class="how-icon">📴</div><h3>Offline</h3><p>Everything lives on your phone.</p></div>
   </div>
-</div>
+</header>
 
-<div class="featured reveal" id="featured">
-  <div class="featured-inner">
-    <img src="assets/screenshot-featured.png" alt="Eat ABQ app screenshot: Featured tab showing local restaurant deals and events">
-    <div class="featured-text">
-      <h2>Local deals, right on the wheel</h2>
-      <p>Beyond the wheel, a Featured tab surfaces real happy hours, live music, and specials from ABQ restaurants and bars — updated by the businesses themselves through the app.</p>
-      <div class="featured-tags">
-        <span>🍹 Drink Specials</span>
-        <span>🍽️ Food Specials</span>
-        <span>📅 Events</span>
-        <span>🎵 Live Music</span>
-        <span>🎉 Seasonal</span>
-        <span>✨ New Menu Items</span>
+<section class="spin" id="spin" aria-label="Try the wheel">
+  <div class="wrap spin-grid">
+    <div class="spin-head">
+      <h2>Try it right here</h2>
+      <p>Spin, or tap a cuisine to aim the wheel. You'll get three real Albuquerque spots.</p>
+    </div>
+    <div class="spin-stage">
+      <div id="wheelMount" role="button" tabindex="0" aria-label="Spin the food wheel"></div>
+      <button class="spin-btn" id="spinBtn" type="button">Spin!</button>
+      <div class="spin-caption"><span id="catCount">13</span> cuisines · <span id="statRestaurants">800+</span> Albuquerque spots</div>
+    </div>
+    <div class="chips" id="chips" aria-label="Cuisines"></div>
+    <div class="result-slot">
+      <div class="result-empty" id="resultEmpty">
+        <svg aria-hidden="true"><use href="#zia"/></svg>
+        <p>Your three picks land here.</p>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec how reveal" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>From "I don't know, you pick" to dinner</h2>
+      <p>No endless scrolling. Three taps and you're out the door.</p>
+    </div>
+    <ol class="trail">
+      <li>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></div>
+        <div><h3>Spin</h3><p>Let the wheel pick a cuisine, or tap a slice when you already know.</p></div>
+      </li>
+      <li>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <div><h3>Discover</h3><p>Up to five handpicked ABQ restaurants, with hours, price and distance.</p></div>
+      </li>
+      <li>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg></div>
+        <div><h3>Pick one</h3><p>Tap "Pick this one!" and the app remembers it for next time.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec yours reveal" id="yours">
+  <div class="wrap">
+    <div>
+      <div class="sec-head" style="margin-bottom:0">
+        <h2>Make it yours</h2>
+        <p>Your lists, your filters, your look. All of it lives on your phone.</p>
+      </div>
+      <ul class="feat-list">
+        <li><div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></div>
+          <div><h3>Save the good ones</h3><p>Favorites, Been There, and a Want to Go list, plus notes on any spot.</p></div></li>
+        <li><div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+          <div><h3>Filter every spin</h3><p>Price, distance and Open Now, set once as your defaults.</p></div></li>
+        <li><div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg></div>
+          <div><h3>Works offline</h3><p>Restaurant data is stored on your device, so spinning and browsing work without a signal.</p></div></li>
+      </ul>
+    </div>
+    <div class="looks">
+      <h3>Choose your look</h3>
+      <p>Six themes in the app. Tap one to try it on this page.</p>
+      <div class="tiles" id="tiles" role="radiogroup" aria-label="Theme"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec featured reveal" id="featured">
+  <div class="wrap">
+    <div class="phone"><img src="assets/app-featured.webp" alt="Eat ABQ app screenshot: Featured tab showing local restaurant deals and events" width="540" height="1142" loading="lazy" decoding="async"></div>
+    <div>
+      <div class="sec-head" style="margin-bottom:0">
+        <h2>Local deals, right next to the wheel</h2>
+        <p>The Featured tab shows real happy hours, live music and specials, posted by Albuquerque restaurants and bars themselves.</p>
+      </div>
+      <div class="promo-tags">
+        <span><i style="background:#C43D8C"></i>Drink Specials</span>
+        <span><i style="background:#D97A3D"></i>Food Specials</span>
+        <span><i style="background:#3E63B8"></i>Events</span>
+        <span><i style="background:#2E9C9A"></i>Live Music</span>
+        <span><i style="background:#2E7D32"></i>Seasonal</span>
+        <span><i style="background:#1565C0"></i>New Menu Items</span>
+      </div>
+      <div class="biz">
+        <span class="free">Free</span>
+        <p><strong>Own a restaurant or bar?</strong> Posting a promotion is free for now. Tap "Submit a Promotion" in the app's Featured tab.</p>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<div class="screens reveal">
-  <div class="screens-row">
-    <img src="assets/screenshot-wheel.png" alt="Eat ABQ app screenshot: spin the wheel">
-    <img class="mid" src="assets/screenshot-browse.png" alt="Eat ABQ app screenshot: browse restaurants">
-    <img src="assets/screenshot-favorites.png" alt="Eat ABQ app screenshot: saved favorites">
+<section class="screens reveal" aria-label="App screenshots">
+  <div class="wrap screens-row">
+    <div class="phone"><img src="assets/app-browse.webp" alt="Eat ABQ app screenshot: Browse, with search and cuisine filters" width="540" height="1142" loading="lazy" decoding="async"></div>
+    <div class="phone mid"><img src="assets/app-results.webp" alt="Eat ABQ app screenshot: the wheel landed on New Mexican, with restaurant cards" width="540" height="1142" loading="lazy" decoding="async"></div>
+    <div class="phone"><img src="assets/app-themes.webp" alt="Eat ABQ app screenshot: Settings, choosing a theme" width="540" height="1142" loading="lazy" decoding="async"></div>
   </div>
-</div>
+</section>
 
-<div class="faq reveal" id="faq">
-  <h2>FAQ</h2>
-  <div class="faq-list">
-    <details class="faq-item">
-      <summary>Is Eat ABQ free to use?</summary>
-      <p>Yes — completely free, with no account or login required.</p>
-    </details>
-    <details class="faq-item">
-      <summary>How are the restaurants picked?</summary>
-      <p>Every restaurant is a real Albuquerque spot rated 3.7★ and up on Google, checked against Google's live data monthly — so closed places drop off and new ones show up automatically.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Does it work without internet?</summary>
-      <p>Mostly — restaurant data lives on your device, so browsing, filtering, and spinning all work offline once you've opened the app at least once.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Is my location or data shared?</summary>
-      <p>No. Location is only ever used on your device and never uploaded. Analytics are anonymous and fully optional, and your data is never sold or shared with third parties.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Can I customize the wheel?</summary>
-      <p>Yes — hide categories you never eat, set default filters for price/distance/rating so every spin already matches your taste, and pick a theme, including Red Chile, Green Chile, and Christmas (both!).</p>
-    </details>
-    <details class="faq-item">
-      <summary>I own a restaurant — can I get featured?</summary>
-      <p>Yes — Eat ABQ offers paid Featured promotions for local restaurants. Email <a href="mailto:feedback@eatabq.app">feedback@eatabq.app</a> to ask about it.</p>
-    </details>
+<section class="sec reveal" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>FAQ</h2></div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Is Eat ABQ free to use?</summary>
+        <p>Yes. It's completely free, with no account or login required.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How are the restaurants picked?</summary>
+        <p>Every restaurant is a real Albuquerque spot rated 3.7★ and up on Google, checked against Google's live data monthly, so closed places drop off and new ones show up automatically.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it work without internet?</summary>
+        <p>Mostly. Restaurant data lives on your device, so browsing, filtering and spinning all work offline once you've opened the app at least once.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is my location or data shared?</summary>
+        <p>No. Location is only ever used on your device and never uploaded. Analytics are anonymous and fully optional, and your data is never sold or shared with third parties.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I customize the wheel?</summary>
+        <p>Yes. Hide categories you never eat, set default filters for price, distance and rating so every spin already matches your taste, and choose your look: Adobe Sunset, Turquoise Night, Auto, Red Chile, Green Chile or Christmas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>I own a business. Can I post on Eat ABQ?</summary>
+        <p>Yes, and it's free to use and free to post as a business for now. Share specials, events and live music in the Featured tab by tapping "Submit a Promotion" in the app, or email <a href="mailto:feedback@eatabq.app">feedback@eatabq.app</a> with questions.</p>
+      </details>
+    </div>
   </div>
-</div>
+</section>
 
-<div class="duke reveal">
-  <h2>Built for the Duke City</h2>
-  <p>505 forever</p>
-</div>
+<section class="closer" aria-label="Download">
+  <div class="wrap">
+    <h2>Built for the Duke City</h2>
+    <p>505 forever. Spin tonight.</p>
+    <div class="stores">
+      <a class="store google js-store" data-store="google" href="https://play.google.com/store/apps/details?id=com.connorosterberg.eatabq" aria-label="Get it on Google Play"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="200" height="77" loading="lazy"></a>
+      <a class="store apple js-store" data-store="apple" href="https://apps.apple.com/us/app/eat-abq/id6792827854" aria-label="Download on the App Store"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="156" height="52" loading="lazy"></a>
+    </div>
+  </div>
+  <svg class="mtns" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0,70 L110,36 L200,62 L320,14 L420,52 L520,28 L640,66 L760,22 L860,58 L980,30 L1090,64 L1200,26 L1320,60 L1440,38 L1440,130 L0,130 Z"/>
+    <path class="near" d="M0,100 L140,66 L260,94 L380,58 L520,98 L650,70 L790,102 L920,64 L1060,98 L1190,72 L1320,100 L1440,80 L1440,130 L0,130 Z"/>
+  </svg>
+</section>
 
 <footer>
   <div class="footer-links">
@@ -403,14 +546,38 @@
     <a href="/terms">Terms</a>
     <a href="mailto:feedback@eatabq.app">Contact</a>
   </div>
-  <div class="footer-copy">© 2026 Osterberg Apps LLC · Albuquerque, New Mexico</div>
+  <div>© 2026 Osterberg Apps LLC · Albuquerque, New Mexico</div>
 </footer>
 
 <script>
-  // Single source of truth for the app's 13 wheel categories, matching
-  // shared/commonMain/.../model/FoodCategory.kt exactly — the wheel slices,
-  // the category chip list, and the heading count are all generated from
-  // this one array so they can never drift out of sync with each other again.
+  document.documentElement.classList.add('js');
+
+  // ── Store links ──────────────────────────────────────────────────────────
+  // Phones get a link that opens the store app directly. The plain web
+  // listing pages (play.google.com / apps.apple.com) are slow on mobile data
+  // and often stall inside in-app browsers (Instagram, Facebook), which is
+  // what made the buttons feel broken on phones.
+  var PLAY_ID = 'com.connorosterberg.eatabq';
+  var PLAY_WEB = 'https://play.google.com/store/apps/details?id=' + PLAY_ID;
+  var APPLE_WEB = 'https://apps.apple.com/us/app/eat-abq/id6792827854';
+  var ua = navigator.userAgent || '';
+  var isAndroid = /android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Chrome/most Android browsers and webviews: an intent URL opens the Play
+  // Store app; if it can't, the browser falls back to the web listing.
+  var PLAY_PHONE = 'intent://details?id=' + PLAY_ID + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(PLAY_WEB) + ';end';
+  document.querySelectorAll('.js-store').forEach(function(a){
+    var kind = a.getAttribute('data-store');
+    if (kind === 'auto') {
+      // Nav button: straight to this phone's store, or to the badges on desktop.
+      if (isAndroid) a.href = PLAY_PHONE;
+      else if (isIOS) a.href = APPLE_WEB;
+      return;
+    }
+    if (kind === 'google' && isAndroid) a.href = PLAY_PHONE;
+  });
+
+  // ── Categories: single source of truth, matches the app's FoodCategory.kt ──
   var CATEGORIES = [
     {key:'mexican',       emoji:'🌮', label:'Mexican',           wheelLabel:'Mexican',  color:'#E53935'},
     {key:'new_mexican',   emoji:'🌶️', label:'New Mexican',       wheelLabel:'New Mex',  color:'#00897B'},
@@ -427,10 +594,8 @@
     {key:'other',         emoji:'🍽️', label:'Other',             wheelLabel:'Other',    color:'#455A64'}
   ];
 
-  // A handful of real, current, well-rated Albuquerque restaurants per category
-  // (pulled from the app's own live catalog) so the spin demo below shows a
-  // genuine result, not a placeholder — refresh from restaurants.txt every
-  // so often to keep this from drifting too far from the live data.
+  // Real, well-rated ABQ restaurants per category (snapshot of the app's
+  // catalog) so the demo spin shows a genuine result. Refresh now and then.
   var SAMPLES = {
     mexican:       [{n:'Fiesta Azul Tequila House',type:'Mexican',s:5.0,p:'normal'},{n:'Taqueria Los Cuchillos',type:'Mexican',s:5.0,p:'normal'},{n:'La Loteria',type:'Mexican',s:4.9,p:'cheap'}],
     new_mexican:   [{n:'Spirits of Old Town',type:'New Mexican',s:4.9,p:'normal'},{n:"Billy's New Mexican Style Kitchen",type:'New Mexican',s:4.8,p:'cheap'},{n:"Papa Frank's",type:'New Mexican',s:4.8,p:'cheap'}],
@@ -446,108 +611,147 @@
     dessert:       [{n:'Flying Roadrunner Bakery',type:'Bakery/Cafe',s:4.8,p:'normal'},{n:'Corrales Teas & Chocolates',type:'Candy Shop',s:4.8,p:'normal'},{n:"Pop Pop's Italian Ice & Exotic Snacks",type:'Ice Cream',s:4.9,p:'normal'}],
     other:         [{n:'Cafe del Sol',type:'Cafe',s:4.9,p:'normal'},{n:'XO Waffles & Crepes',type:'Crepes',s:4.8,p:'cheap'},{n:'Bike In Coffee',type:'Cafe',s:4.7,p:'normal'}]
   };
-  var PRICE_SYMBOL = {cheap:'$',normal:'$$',expensive:'$$$',very_expensive:'$$$$'};
+  var PRICE = {cheap:'$',normal:'$$',expensive:'$$$',very_expensive:'$$$$'};
 
-  var wheel = document.getElementById('wheel');
-  var wheelHub = wheel.querySelector('.wheel-hub');
-  var segAngle = 360 / CATEGORIES.length;
-
-  // Build the wheel's conic-gradient + slice labels from CATEGORIES.
-  var gradientStops = CATEGORIES.map(function(c, i){
-    return c.color + ' ' + (i * segAngle).toFixed(2) + 'deg ' + ((i + 1) * segAngle).toFixed(2) + 'deg';
-  }).join(',');
-  wheel.style.background = 'conic-gradient(' + gradientStops + ')';
-
-  var R = 35;
-  CATEGORIES.forEach(function(c, i){
-    var rad = (i + 0.5) * segAngle * Math.PI / 180;
-    var span = document.createElement('span');
-    span.style.left = (50 + R * Math.sin(rad)).toFixed(2) + '%';
-    span.style.top = (50 - R * Math.cos(rad)).toFixed(2) + '%';
-    span.textContent = c.emoji + ' ' + c.wheelLabel;
-    wheel.insertBefore(span, wheelHub);
-  });
-  var labels = wheel.querySelectorAll('span');
-
-  // Build the category chip list from the same array.
-  var chipsContainer = document.getElementById('chipsContainer');
-  CATEGORIES.forEach(function(c, i){
-    var span = document.createElement('span');
-    span.className = 'chip c' + ((i % 6) + 1);
-    span.textContent = c.emoji + ' ' + c.label;
-    chipsContainer.appendChild(span);
-  });
-  document.getElementById('categoryCount').textContent = CATEGORIES.length;
-
-  // Spin + a real, live-ish result — mirrors the app's own "You landed on..."
-  // moment instead of just spinning for show.
-  var deg = 0;
-  var spinResult = document.getElementById('spinResult');
-  var spinning = false;
-
-  function renderResult(cat){
-    var picks = SAMPLES[cat.key] || [];
-    var cards = picks.map(function(r){
-      return '<div class="sample-card"><span class="sample-name">' + r.n + '</span>' +
-        '<span class="sample-meta">' + r.type + ' · ⭐ ' + r.s.toFixed(1) + ' · ' + (PRICE_SYMBOL[r.p] || '') + '</span></div>';
-    }).join('');
-    spinResult.innerHTML =
-      '<div class="spin-result-inner"><div class="spin-result-body">' +
-      '<div class="spin-result-header">' + cat.emoji + ' You landed on: ' + cat.label + '</div>' +
-      '<div class="sample-list">' + cards + '</div>' +
-      '<div class="spin-result-note">Real Albuquerque spots. The app shows up to 5 picks every spin.</div>' +
-      '</div></div>';
-    spinResult.classList.add('visible');
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function lum(hex){
+    var n = parseInt(hex.slice(1), 16), rgb = [n >> 16, (n >> 8) & 255, n & 255].map(function(v){ v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+    return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
   }
 
-  function spin(){
+  // ── Wheel: marquee rim, Zia hub, gold pointer (same build as the app) ──
+  var N = CATEGORIES.length, SEG = 360 / N, C = 200, R = 160;
+  var NS = 'http://www.w3.org/2000/svg';
+  function pt(r, a){ var t = (a - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)]; }
+  var svg = '<svg class="wheel-svg" viewBox="0 0 400 400" aria-hidden="true">';
+  svg += '<circle class="rim" cx="200" cy="200" r="196"/>';
+  for (var b = 0; b < 26; b++) { var p = pt(180, b * 360 / 26); svg += '<circle class="bulb' + (b % 2 ? ' odd' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.6"/>'; }
+  svg += '<circle class="gold-ring" cx="200" cy="200" r="164" fill="none" stroke-width="5"/>';
+  svg += '<g class="wheel-spin" id="wheelSpin">';
+  CATEGORIES.forEach(function(c, i){
+    var a0 = i * SEG, a1 = (i + 1) * SEG, p0 = pt(R, a0), p1 = pt(R, a1);
+    svg += '<path d="M200,200 L' + p0[0].toFixed(2) + ',' + p0[1].toFixed(2) + ' A' + R + ',' + R + ' 0 0 1 ' + p1[0].toFixed(2) + ',' + p1[1].toFixed(2) + ' Z" fill="' + c.color + '"/>';
+  });
+  CATEGORIES.forEach(function(c, i){ var p = pt(R, i * SEG); svg += '<line class="wheel-sep" x1="200" y1="200" x2="' + p[0].toFixed(2) + '" y2="' + p[1].toFixed(2) + '"/>'; });
+  CATEGORIES.forEach(function(c, i){
+    var mid = (i + .5) * SEG, p = pt(104, mid), fill = lum(c.color) > .4 ? '#2b1a12' : '#fff';
+    svg += '<text class="wheel-label" x="' + p[0].toFixed(2) + '" y="' + p[1].toFixed(2) + '" fill="' + fill + '" text-anchor="middle" dominant-baseline="central" transform="rotate(' + (mid - 90).toFixed(2) + ' ' + p[0].toFixed(2) + ' ' + p[1].toFixed(2) + ')">' + esc(c.wheelLabel) + '</text>';
+  });
+  svg += '</g>';
+  // Hub, as in the app: rim circle, primary disc with a thin gold ring, gold Zia (radius 0.7 x disc).
+  svg += '<circle class="hub-outer" cx="200" cy="200" r="38"/><circle class="hub-inner" cx="200" cy="200" r="31"/>';
+  svg += '<circle cx="200" cy="200" r="27.5" fill="none" stroke="var(--gold)" stroke-width="2"/>';
+  svg += '<svg x="178.3" y="178.3" width="43.4" height="43.4" style="color:var(--gold)"><use href="#zia"/></svg>';
+  svg += '<path class="pointer" d="M183,4 L217,4 L200,40 Z"/>';
+  svg += '</svg>';
+  var mount = document.getElementById('wheelMount');
+  mount.innerHTML = svg;
+  var spinG = document.getElementById('wheelSpin');
+
+  // ── Chips ──
+  var chips = document.getElementById('chips');
+  CATEGORIES.forEach(function(c, i){
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'chip'; btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<i style="background:' + c.color + '"></i>' + c.emoji + ' ' + esc(c.label);
+    btn.addEventListener('click', function(){ spin(i); });
+    chips.appendChild(btn);
+  });
+  document.getElementById('catCount').textContent = N;
+  
+  // ── Spin ──
+  var deg = 0, spinning = false;
+  var spinBtn = document.getElementById('spinBtn'), result = document.getElementById('result');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function render(cat){
+    var cards = (SAMPLES[cat.key] || []).map(function(r){
+      return '<article class="card"><div class="card-banner" style="background-color:' + cat.color + '">' +
+        '<span class="pill-cat">' + cat.emoji + ' ' + esc(cat.label) + '</span>' + (r.type !== cat.label ? '<span class="pill-type">' + esc(r.type) + '</span>' : '') + '</div>' +
+        '<div class="card-body"><div class="card-name">' + esc(r.n) + '</div>' +
+        '<div class="card-meta"><svg aria-hidden="true"><use href="#star"/></svg><b>' + r.s.toFixed(1) + '</b><span>·</span><span>' + (PRICE[r.p] || '') + '</span></div></div></article>';
+    }).join('');
+    result.innerHTML = '<div class="result-inner"><div class="result-head"><small>The wheel landed on</small><strong>' + cat.emoji + ' ' + esc(cat.label) + '</strong></div>' +
+      '<div class="cards">' + cards + '</div><p class="result-note">Real Albuquerque spots. The app shows up to 5 picks every spin, with hours and directions.</p></div>';
+    // restart the entrance animation
+    result.parentNode.classList.add('has-result');
+    result.classList.remove('show'); void result.offsetWidth; result.classList.add('show');
+  }
+
+  function spin(target){
     if (spinning) return;
     spinning = true;
-    spinResult.classList.remove('visible');
-    deg += 1080 + Math.floor(Math.random() * 360);
-    wheel.style.transform = 'rotate(' + deg + 'deg)';
-    // counter-rotate each label so it stays upright while the wheel spins beneath it
-    labels.forEach(function(label){
-      label.style.transform = 'translate(-50%,-50%) rotate(' + (-deg) + 'deg)';
-    });
+    spinBtn.disabled = true; spinBtn.textContent = 'Spinning…';
+    var idx = (typeof target === 'number') ? target : Math.floor(Math.random() * N);
+    // Land somewhere inside the chosen slice, not always dead center.
+    var within = (target === undefined || typeof target !== 'number') ? (.15 + Math.random() * .7) : .5;
+    var landing = (idx + within) * SEG;                 // angle under the pointer
+    var want = (360 - landing) % 360;                   // wheel rotation mod 360 that puts it there
+    var cur = ((deg % 360) + 360) % 360;
+    deg += (reduce ? 0 : 1440) + ((want - cur + 360) % 360);
+    spinG.style.transform = 'rotate(' + deg + 'deg)';
+    document.querySelectorAll('.chip').forEach(function(ch, j){ ch.setAttribute('aria-pressed', j === idx ? 'true' : 'false'); });
     setTimeout(function(){
-      var landingAngle = (360 - (deg % 360)) % 360;
-      var index = Math.floor(landingAngle / segAngle) % CATEGORIES.length;
-      renderResult(CATEGORIES[index]);
-      spinning = false;
-    }, 2500);
+      render(CATEGORIES[idx]);
+      spinning = false; spinBtn.disabled = false; spinBtn.textContent = 'Spin Again!';
+    }, reduce ? 50 : 3450);
   }
-  document.getElementById('spinBtn').addEventListener('click', spin);
-  wheel.addEventListener('click', spin);
+  spinBtn.addEventListener('click', function(){ spin(); });
+  mount.addEventListener('click', function(){ spin(); });
+  mount.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(); } });
 
-  // Live restaurant count — reads the same public meta/restaurants_version
-  // Firestore doc the app itself checks on every launch, so this number
-  // updates automatically with every monthly data refresh, no site redeploy
-  // needed.
+  // ── Theme tiles: same six looks as Settings › Choose your look ──
+  var THEMES = [
+    {id:'sunset',    name:'Adobe Sunset',    tag:'Always light',       head:'linear-gradient(#FFC66B,#F8944A,#D9502F)', bg:'#FBF1E4', primary:'#C8412B', rim:'#7E2A3F', ink:'#3B2218'},
+    {id:'night',     name:'Turquoise Night', tag:'Dark',               head:'linear-gradient(#1C2F5A,#8A4A78,#FF8A5B)', bg:'#10242A', primary:'#FF7A59', rim:'#0A1A20', ink:'#F4EAD9'},
+    {id:'auto',      name:'Auto',            tag:'Default · follows your phone', head:'linear-gradient(90deg,#F8944A 50%,#8A4A78 50%)', bg:'linear-gradient(90deg,#FBF1E4 50%,#10242A 50%)', primary:'#C8412B', rim:'#7E2A3F', ink:'#3B2218'},
+    {id:'red',       name:'Red Chile',       tag:'Restyled',           head:'linear-gradient(#F08A5D,#E0623F,#7E1A14)', bg:'#F7DDD3', primary:'#A8281C', rim:'#4F0F0B', ink:'#3A130E'},
+    {id:'green',     name:'Green Chile',     tag:'Restyled',           head:'linear-gradient(#D4E58B,#78AE55,#2F6B3A)', bg:'#E4ECD2', primary:'#2F6B3A', rim:'#173C22', ink:'#1D2A14'},
+    {id:'christmas', name:'Christmas',       tag:'Red + green by tab', head:'linear-gradient(90deg,#C93A26 50%,#2F6B3A 50%)', bg:'#F6EBDD', primary:'#A8281C', rim:'#173C22', ink:'#2E1A12'}
+  ];
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var tiles = document.getElementById('tiles');
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  function currentTheme(){ return document.documentElement.getAttribute('data-theme') || 'auto'; }
+  function setTheme(id, save){
+    document.documentElement.setAttribute('data-theme', id);
+    tiles.querySelectorAll('.tile').forEach(function(t){ t.setAttribute('aria-checked', t.dataset.id === id ? 'true' : 'false'); });
+    var h2 = getComputedStyle(document.documentElement).getPropertyValue('--h2').trim();
+    if (metaTheme && h2) metaTheme.setAttribute('content', h2);
+    if (save) { try { localStorage.setItem('eatabq-theme', id); } catch (e) {} }
+  }
+  THEMES.forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile'; b.dataset.id = t.id; b.setAttribute('role', 'radio');
+    b.innerHTML = '<span class="check">' + CHECK + '</span>' +
+      '<span class="mini" style="background:' + t.bg + '"><span class="m-head" style="background:' + t.head + '"></span>' +
+      '<span class="m-wheel" style="border-color:' + t.rim + '"></span><span class="m-pill" style="background:' + t.primary + '"></span>' +
+      '<span class="m-line" style="background:' + t.ink + '"></span></span><b>' + t.name + '</b><small>' + t.tag + '</small>';
+    b.addEventListener('click', function(){ setTheme(t.id, true); });
+    tiles.appendChild(b);
+  });
+  setTheme(currentTheme(), false);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ setTheme(currentTheme(), false); });
+
+  // ── Live restaurant count (same public doc the app reads on launch) ──
   fetch('https://firestore.googleapis.com/v1/projects/eat-abq/databases/(default)/documents/meta/restaurants_version')
     .then(function(r){ return r.json(); })
-    .then(function(data){
-      var count = data && data.fields && data.fields.count && data.fields.count.integerValue;
-      if (count) document.getElementById('statRestaurants').textContent = count + '+';
+    .then(function(d){
+      var count = d && d.fields && d.fields.count && d.fields.count.integerValue;
+      if (count) document.getElementById('statRestaurants').textContent = Number(count).toLocaleString('en-US');
     })
-    .catch(function(){ /* keep the static fallback number */ });
+    .catch(function(){ /* keep the static fallback */ });
 
-  // Scroll-triggered reveal.
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, {threshold: 0.15});
-    revealEls.forEach(function(el){ io.observe(el); });
+  // ── Scroll reveal ──
+  var rev = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+    rev.forEach(function(el){ io.observe(el); });
   } else {
-    revealEls.forEach(function(el){ el.classList.add('visible'); });
+    rev.forEach(function(el){ el.classList.add('in'); });
   }
 </script>
-
 </body>
 </html>

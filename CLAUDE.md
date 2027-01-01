@@ -78,12 +78,12 @@ separate static pages. `assets/` holds screenshots, the Zia artwork, and the sto
 - **New screenshots** captured from the Z Fold 7 cover screen (adb at `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`, not on PATH) in Adobe Sunset, with seasonal backgrounds off: `assets/app-{wheel,results,browse,featured,themes}.webp`, cropped at y 111-2394 (status bar and system nav removed), 540px wide, q84. The old `screenshot-*.png` files were deleted.
 
 ## Next steps
-- Ask Connor before pushing to the live site. The FAQ and theme tiles name themes that aren't in the store build until the redesign ships (after 2027-01-01).
+- Ship the app redesign so the store build matches the site.
+- Idea, parked 2027-01-01: a website tip button. Play/App Store billing can't be used on a website. Top pick is a Fourthwall donation page (its terms make it merchant of record for sales tax; 0% on donations plus card processing; confirm with support that donations are covered). Paddle, Polar and Stripe Managed Payments don't allow donations; Ko-fi leaves sales tax to the creator. Income tax is always Connor's. Website only, never linked from the app (Apple rejected the Ko-fi link).
 - Optional: a Turquoise Night capture for the hero phone when the page is in Night (skipped: a notification-permission prompt was waiting on the phone).
 
 ## Instagram tracking page (2026-12-08)
 `ig/index.html` (eatabq.app/ig/) redirects phones to their app store, tagged as Instagram (Play referrer + Apple campaign `instagram-bio`). It is the Instagram bio link target; keep both tags. `p/` (Instagram post captions) and `fb/` (Facebook posts) are the same page with their own tags; the Hermes post generator writes those addresses.
 
-## Pending: Southwest Warm restyle (branch `southwest-warm`, local only, 2026-12-14)
-The full site restyle matching the app's redesign is committed on the local branch `southwest-warm` (`37483be`), NOT merged or pushed. Connor's call: merge to `main` and push only when the app redesign goes live in January 2027. That branch's CLAUDE.md has the details (layout, Zia geometry, new Fold screenshots, Android intent store links).
-Also from 2026-12-14: the live site went blank because Pages served 0-byte files (ETag ending `-0`) after the 12-13 deploy; an empty commit + push fixed it (`791457d`). If it happens again, push an empty commit.
+## Southwest Warm restyle: live (2027-01-01)
+Merged `southwest-warm` into `main` and pushed at Connor's request, ahead of the app redesign (stores still had 1.4). Until the redesigned app ships, the site's screenshots, theme tiles and FAQ show things the store build doesn't have. To undo: `git revert -m 1 <merge commit>`.
